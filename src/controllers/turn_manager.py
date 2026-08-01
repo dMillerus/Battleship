@@ -1,10 +1,11 @@
 """Turn management for Battleship."""
 
-from typing import Optional, Tuple
-from ..models.game_state import GameState, GamePhase
-from ..models.player import Player
+from typing import Optional
+
 from ..models.coordinate import Coordinate
-from .attack_processor import AttackProcessor, AttackOutcome, AttackResult
+from ..models.game_state import GamePhase, GameState
+from ..models.player import Player
+from .attack_processor import AttackOutcome, AttackProcessor, AttackResult
 
 
 class TurnManager:
@@ -46,7 +47,7 @@ class TurnManager:
             return False
         return self._game_state.current_player is player
 
-    def execute_turn(self, coord: Coordinate) -> Tuple[bool, AttackOutcome]:
+    def execute_turn(self, coord: Coordinate) -> tuple[bool, AttackOutcome]:
         """Execute a turn (attack).
 
         Args:
@@ -110,11 +111,14 @@ class TurnManager:
         Returns:
             Dictionary with turn information
         """
+        current_player = self._game_state.current_player
+        opponent = self._game_state.opponent
+        winner = self._game_state.winner
         return {
             'turn_number': self._game_state.turn_count,
-            'current_player': self._game_state.current_player.name if self._game_state.current_player else None,
-            'opponent': self._game_state.opponent.name if self._game_state.opponent else None,
+            'current_player': current_player.name if current_player else None,
+            'opponent': opponent.name if opponent else None,
             'phase': self._game_state.phase.name,
             'is_game_over': self._game_state.phase == GamePhase.GAME_OVER,
-            'winner': self._game_state.winner.name if self._game_state.winner else None
+            'winner': winner.name if winner else None
         }

@@ -20,14 +20,14 @@ Controls:
 Run with: python main.py
 """
 
-import sys
 import os
+import sys
 
 # Add src to path for imports
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from src.views.renderer import Renderer
 from src.controllers.game_controller import GameController
+from src.views.renderer import Renderer
 
 
 def main():

@@ -1,12 +1,13 @@
 """Main game controller for Battleship."""
 
-from typing import Optional, Tuple, List
-from ..models.game_state import GameState, GamePhase, SetupSubPhase
-from ..models.player import Player, PlayerType
-from ..models.ship import ShipType, Orientation
+from typing import Optional
+
 from ..models.coordinate import Coordinate
+from ..models.game_state import GamePhase, GameState, SetupSubPhase
+from ..models.player import Player, PlayerType
+from ..models.ship import Orientation, ShipType
+from .attack_processor import AttackOutcome
 from .placement_validator import PlacementValidator
-from .attack_processor import AttackProcessor, AttackOutcome, AttackResult
 from .turn_manager import TurnManager
 
 
@@ -79,7 +80,7 @@ class GameController:
             return self._game_state.player2
         return None
 
-    def validate_ship_placement(self, coord: Coordinate) -> Tuple[bool, str]:
+    def validate_ship_placement(self, coord: Coordinate) -> tuple[bool, str]:
         """Validate if current ship can be placed at coordinate.
 
         Args:
@@ -98,7 +99,7 @@ class GameController:
             player.board, ship_type, coord, self._current_orientation
         )
 
-    def place_ship(self, coord: Coordinate) -> Tuple[bool, str]:
+    def place_ship(self, coord: Coordinate) -> tuple[bool, str]:
         """Place the current ship at the given coordinate.
 
         Args:
@@ -182,7 +183,7 @@ class GameController:
             self._finish_player_placement()
         return success
 
-    def process_attack(self, coord: Coordinate) -> Tuple[bool, AttackOutcome]:
+    def process_attack(self, coord: Coordinate) -> tuple[bool, AttackOutcome]:
         """Process an attack from the current player.
 
         Args:
@@ -225,7 +226,7 @@ class GameController:
         """Return to main menu."""
         self._game_state.return_to_menu()
 
-    def get_placement_preview(self, coord: Coordinate) -> List[Coordinate]:
+    def get_placement_preview(self, coord: Coordinate) -> list[Coordinate]:
         """Get preview coordinates for ship placement.
 
         Args:
@@ -242,7 +243,7 @@ class GameController:
             ship_type, coord, self._current_orientation
         )
 
-    def get_ships_to_place(self) -> List[ShipType]:
+    def get_ships_to_place(self) -> list[ShipType]:
         """Get list of ships still needing to be placed."""
         return self._ship_order[self._current_ship_index:]
 

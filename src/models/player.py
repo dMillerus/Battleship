@@ -1,9 +1,8 @@
 """Player class for Battleship."""
 
 from enum import Enum
-from typing import Optional
+
 from .board import GameBoard
-from .coordinate import Coordinate
 
 
 class PlayerType(Enum):

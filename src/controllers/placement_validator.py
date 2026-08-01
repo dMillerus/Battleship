@@ -1,9 +1,9 @@
 """Ship placement validation for Battleship."""
 
-from typing import Tuple, List, Optional
+
 from ..models.board import GameBoard
-from ..models.ship import Ship, ShipType, Orientation
 from ..models.coordinate import Coordinate
+from ..models.ship import Orientation, ShipType
 from ..utils.constants import GRID_SIZE, SHIPS
 
 
@@ -12,7 +12,7 @@ class PlacementValidator:
 
     @staticmethod
     def validate_placement(board: GameBoard, ship_type: ShipType,
-                          start: Coordinate, orientation: Orientation) -> Tuple[bool, str]:
+                          start: Coordinate, orientation: Orientation) -> tuple[bool, str]:
         """Validate a ship placement.
 
         Args:
@@ -48,7 +48,7 @@ class PlacementValidator:
 
     @staticmethod
     def get_placement_coordinates(ship_type: ShipType, start: Coordinate,
-                                  orientation: Orientation) -> List[Coordinate]:
+                                  orientation: Orientation) -> list[Coordinate]:
         """Get all coordinates a ship would occupy.
 
         Args:
@@ -80,7 +80,7 @@ class PlacementValidator:
         return board.total_ships == len(SHIPS)
 
     @staticmethod
-    def get_remaining_ships(board: GameBoard) -> List[ShipType]:
+    def get_remaining_ships(board: GameBoard) -> list[ShipType]:
         """Get list of ship types not yet placed.
 
         Args:

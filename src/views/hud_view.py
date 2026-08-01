@@ -1,14 +1,20 @@
 """HUD (Heads-Up Display) rendering for Battleship."""
 
-from typing import List, Optional
 import pygame
+
+from ..models.game_state import GamePhase, GameState
 from ..models.player import Player
-from ..models.ship import Ship, ShipType
-from ..models.game_state import GameState, GamePhase
+from ..models.ship import ShipType
 from ..utils.constants import (
-    WINDOW_WIDTH, WINDOW_HEIGHT, COLOR_TEXT, COLOR_BACKGROUND,
-    COLOR_HIT, COLOR_SHIP, COLOR_SUNK, FONT_SIZE_MEDIUM, FONT_SIZE_LARGE,
-    FONT_SIZE_SMALL, HUD_HEIGHT, STATUS_BAR_Y, SHIPS
+    COLOR_SHIP,
+    COLOR_SUNK,
+    COLOR_TEXT,
+    FONT_SIZE_LARGE,
+    FONT_SIZE_MEDIUM,
+    FONT_SIZE_SMALL,
+    HUD_HEIGHT,
+    STATUS_BAR_Y,
+    WINDOW_WIDTH,
 )
 
 

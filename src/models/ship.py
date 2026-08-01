@@ -1,7 +1,7 @@
 """Ship class for Battleship game."""
 
 from enum import Enum
-from typing import List, Set, Optional
+
 from .coordinate import Coordinate
 
 
@@ -38,7 +38,7 @@ class Ship:
         self._ship_type = ship_type
         self._start = start
         self._orientation = orientation
-        self._hits: Set[Coordinate] = set()
+        self._hits: set[Coordinate] = set()
         self._coordinates = self._calculate_coordinates()
 
     @property
@@ -67,12 +67,12 @@ class Ship:
         return self._orientation
 
     @property
-    def coordinates(self) -> List[Coordinate]:
+    def coordinates(self) -> list[Coordinate]:
         """Get all coordinates occupied by this ship."""
         return self._coordinates.copy()
 
     @property
-    def hits(self) -> Set[Coordinate]:
+    def hits(self) -> set[Coordinate]:
         """Get the set of hit coordinates."""
         return self._hits.copy()
 
@@ -81,7 +81,7 @@ class Ship:
         """Get number of hits on this ship."""
         return len(self._hits)
 
-    def _calculate_coordinates(self) -> List[Coordinate]:
+    def _calculate_coordinates(self) -> list[Coordinate]:
         """Calculate all coordinates occupied by this ship."""
         coords = []
         for i in range(self.size):

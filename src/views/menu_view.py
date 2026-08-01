@@ -1,11 +1,20 @@
 """Menu rendering for Battleship."""
 
-from typing import List, Tuple, Optional, Callable
+from typing import Callable
+
 import pygame
+
 from ..utils.constants import (
-    WINDOW_WIDTH, WINDOW_HEIGHT, COLOR_BACKGROUND, COLOR_TEXT,
-    COLOR_MENU_BG, COLOR_MENU_HOVER, COLOR_BUTTON, COLOR_BUTTON_HOVER,
-    FONT_SIZE_TITLE, FONT_SIZE_MENU, FONT_SIZE_MEDIUM, FONT_SIZE_LARGE
+    COLOR_BUTTON,
+    COLOR_BUTTON_HOVER,
+    COLOR_MENU_BG,
+    COLOR_MENU_HOVER,
+    COLOR_TEXT,
+    FONT_SIZE_MEDIUM,
+    FONT_SIZE_MENU,
+    FONT_SIZE_TITLE,
+    WINDOW_HEIGHT,
+    WINDOW_WIDTH,
 )
 
 
@@ -38,12 +47,12 @@ class MenuView:
         """
         self._font_manager = font_manager
         self._sound_manager = sound_manager
-        self._items: List[MenuItem] = []
+        self._items: list[MenuItem] = []
         self._selected_index = 0
         self._title = ""
         self._subtitle = ""
 
-    def set_menu(self, title: str, items: List[MenuItem], subtitle: str = ""):
+    def set_menu(self, title: str, items: list[MenuItem], subtitle: str = ""):
         """Set menu items.
 
         Args:
@@ -99,7 +108,7 @@ class MenuView:
             return True
         return False
 
-    def handle_mouse_move(self, pos: Tuple[int, int]):
+    def handle_mouse_move(self, pos: tuple[int, int]):
         """Handle mouse movement.
 
         Args:
@@ -110,7 +119,7 @@ class MenuView:
                 if self._selected_index != i:
                     self._selected_index = i
 
-    def handle_click(self, pos: Tuple[int, int]) -> bool:
+    def handle_click(self, pos: tuple[int, int]) -> bool:
         """Handle mouse click.
 
         Args:

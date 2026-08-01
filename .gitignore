@@ -26,6 +26,11 @@ ENV/
 env/
 .venv/
 
+# Tooling caches
+.pytest_cache/
+.ruff_cache/
+.coverage
+
 # IDE
 .idea/
 .vscode/

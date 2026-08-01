@@ -1,11 +1,12 @@
 """Attack processing for Battleship."""
 
 from enum import Enum
-from typing import Optional, NamedTuple
+from typing import NamedTuple, Optional
+
 from ..models.board import GameBoard
-from ..models.ship import Ship
 from ..models.cell import CellState
 from ..models.coordinate import Coordinate
+from ..models.ship import Ship
 
 
 class AttackResult(Enum):

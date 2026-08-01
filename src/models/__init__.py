@@ -1,9 +1,9 @@
-from .coordinate import Coordinate
-from .ship import Ship, ShipType
-from .cell import Cell, CellState
 from .board import GameBoard
+from .cell import Cell, CellState
+from .coordinate import Coordinate
+from .game_state import GamePhase, GameState
 from .player import Player, PlayerType
-from .game_state import GameState, GamePhase
+from .ship import Ship, ShipType
 
 __all__ = [
     'Coordinate',

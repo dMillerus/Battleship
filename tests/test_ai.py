@@ -1,16 +1,16 @@
 """Tests for AI strategies."""
 
-import unittest
-import sys
 import os
+import sys
+import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from src.ai.random_ai import RandomAI
 from src.ai.probability_ai import ProbabilityAI
+from src.ai.random_ai import RandomAI
 from src.models.board import GameBoard
-from src.models.ship import ShipType, Orientation
 from src.models.coordinate import Coordinate
+from src.models.ship import Orientation, ShipType
 
 
 class TestRandomAI(unittest.TestCase):

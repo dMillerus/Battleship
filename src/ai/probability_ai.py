@@ -1,11 +1,11 @@
 """Probability-based AI with hunt/target mode for Battleship."""
 
 import random
-from typing import List, Set, Optional, Tuple
 from collections import deque
-from ..models.coordinate import Coordinate
+
 from ..models.board import GameBoard
 from ..models.cell import CellState
+from ..models.coordinate import Coordinate
 from ..utils.constants import GRID_SIZE, SHIPS
 from .ai_strategy import AIStrategy
 
@@ -26,8 +26,8 @@ class ProbabilityAI(AIStrategy):
         super().__init__()
         self._difficulty = difficulty
         self._target_queue: deque = deque()
-        self._current_targets: Set[Coordinate] = set()
-        self._hit_chain: List[Coordinate] = []
+        self._current_targets: set[Coordinate] = set()
+        self._hit_chain: list[Coordinate] = []
         self._orientation_known = False
         self._ship_sizes = [size for _, size in SHIPS]
 
@@ -52,7 +52,7 @@ class ProbabilityAI(AIStrategy):
         # Hunt mode: search for ships
         return self._get_hunt_mode_attack(opponent_board, valid_targets)
 
-    def _get_target_mode_attack(self, valid_targets: List[Coordinate]) -> Coordinate:
+    def _get_target_mode_attack(self, valid_targets: list[Coordinate]) -> Coordinate:
         """Get attack in target mode (following up on hits).
 
         Args:
@@ -73,7 +73,7 @@ class ProbabilityAI(AIStrategy):
         return random.choice(valid_targets)
 
     def _get_hunt_mode_attack(self, opponent_board: GameBoard,
-                               valid_targets: List[Coordinate]) -> Coordinate:
+                               valid_targets: list[Coordinate]) -> Coordinate:
         """Get attack in hunt mode (searching for ships).
 
         Args:
@@ -90,7 +90,7 @@ class ProbabilityAI(AIStrategy):
             # Use checkerboard pattern for efficiency
             return self._checkerboard_attack(valid_targets)
 
-    def _checkerboard_attack(self, valid_targets: List[Coordinate]) -> Coordinate:
+    def _checkerboard_attack(self, valid_targets: list[Coordinate]) -> Coordinate:
         """Attack using checkerboard pattern.
 
         Args:
@@ -110,7 +110,7 @@ class ProbabilityAI(AIStrategy):
         return random.choice(valid_targets)
 
     def _probability_based_attack(self, opponent_board: GameBoard,
-                                   valid_targets: List[Coordinate]) -> Coordinate:
+                                   valid_targets: list[Coordinate]) -> Coordinate:
         """Attack based on probability distribution.
 
         Args:
@@ -133,7 +133,7 @@ class ProbabilityAI(AIStrategy):
         return random.choice(best_cells)
 
     def _calculate_probabilities(self, opponent_board: GameBoard,
-                                  valid_targets: List[Coordinate]) -> dict:
+                                  valid_targets: list[Coordinate]) -> dict:
         """Calculate probability of each cell containing a ship.
 
         Args:
@@ -255,7 +255,7 @@ class ProbabilityAI(AIStrategy):
 
             self._reorder_queue(priority_targets)
 
-    def _reorder_queue(self, priority: List[Coordinate]):
+    def _reorder_queue(self, priority: list[Coordinate]):
         """Move priority targets to front of queue.
 
         Args:

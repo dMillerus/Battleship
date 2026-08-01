@@ -1,15 +1,15 @@
 """Tests for GameBoard class."""
 
-import unittest
-import sys
 import os
+import sys
+import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from src.models.board import GameBoard
-from src.models.ship import ShipType, Orientation
 from src.models.cell import CellState
 from src.models.coordinate import Coordinate
+from src.models.ship import Orientation, ShipType
 
 
 class TestGameBoard(unittest.TestCase):

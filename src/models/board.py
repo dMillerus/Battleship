@@ -1,10 +1,11 @@
 """GameBoard class for Battleship."""
 
-from typing import List, Optional, Tuple, Dict
-from .coordinate import Coordinate
-from .cell import Cell, CellState
-from .ship import Ship, ShipType, Orientation
+from typing import Optional
+
 from ..utils.constants import GRID_SIZE
+from .cell import Cell, CellState
+from .coordinate import Coordinate
+from .ship import Orientation, Ship, ShipType
 
 
 class GameBoard:
@@ -12,15 +13,15 @@ class GameBoard:
 
     def __init__(self):
         """Initialize an empty game board."""
-        self._grid: List[List[Cell]] = [
+        self._grid: list[list[Cell]] = [
             [Cell(Coordinate(col, row)) for col in range(GRID_SIZE)]
             for row in range(GRID_SIZE)
         ]
-        self._ships: Dict[int, Ship] = {}
+        self._ships: dict[int, Ship] = {}
         self._next_ship_id = 0
 
     @property
-    def ships(self) -> List[Ship]:
+    def ships(self) -> list[Ship]:
         """Get list of all ships on the board."""
         return list(self._ships.values())
 
@@ -65,7 +66,7 @@ class GameBoard:
         return None
 
     def can_place_ship(self, ship_type: ShipType, start: Coordinate,
-                       orientation: Orientation) -> Tuple[bool, str]:
+                       orientation: Orientation) -> tuple[bool, str]:
         """Check if a ship can be placed at the given position.
 
         Args:
@@ -92,7 +93,7 @@ class GameBoard:
         return True, ""
 
     def place_ship(self, ship_type: ShipType, start: Coordinate,
-                   orientation: Orientation) -> Tuple[Optional[Ship], str]:
+                   orientation: Orientation) -> tuple[Optional[Ship], str]:
         """Place a ship on the board.
 
         Args:
@@ -150,7 +151,7 @@ class GameBoard:
         del self._ships[ship_id]
         return True
 
-    def receive_attack(self, coord: Coordinate) -> Tuple[CellState, Optional[Ship]]:
+    def receive_attack(self, coord: Coordinate) -> tuple[CellState, Optional[Ship]]:
         """Process an attack on this board.
 
         Args:
@@ -175,7 +176,7 @@ class GameBoard:
 
         return result, ship
 
-    def is_valid_attack(self, coord: Coordinate) -> Tuple[bool, str]:
+    def is_valid_attack(self, coord: Coordinate) -> tuple[bool, str]:
         """Check if an attack on this coordinate is valid.
 
         Args:
@@ -193,7 +194,7 @@ class GameBoard:
 
         return True, ""
 
-    def get_attacked_coordinates(self) -> List[Coordinate]:
+    def get_attacked_coordinates(self) -> list[Coordinate]:
         """Get list of all attacked coordinates."""
         attacked = []
         for row in self._grid:
@@ -202,7 +203,7 @@ class GameBoard:
                     attacked.append(cell.coordinate)
         return attacked
 
-    def get_unattacked_coordinates(self) -> List[Coordinate]:
+    def get_unattacked_coordinates(self) -> list[Coordinate]:
         """Get list of all unattacked coordinates."""
         unattacked = []
         for row in self._grid:
@@ -211,7 +212,7 @@ class GameBoard:
                     unattacked.append(cell.coordinate)
         return unattacked
 
-    def get_hit_coordinates(self) -> List[Coordinate]:
+    def get_hit_coordinates(self) -> list[Coordinate]:
         """Get list of all hit coordinates."""
         hits = []
         for row in self._grid:

@@ -1,7 +1,7 @@
 """Sound manager for Battleship."""
 
 import os
-from typing import Dict, Optional
+from typing import Optional
 
 try:
     import pygame
@@ -32,7 +32,7 @@ class SoundManager:
         self._initialized = False
         self._enabled = True
         self._volume = 0.7
-        self._sounds: Dict[str, any] = {}
+        self._sounds: dict[str, any] = {}
 
         if assets_path is None:
             # Default to assets/sounds relative to project root

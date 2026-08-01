@@ -1,9 +1,9 @@
 """Random AI strategy for Battleship."""
 
 import random
-from typing import List
-from ..models.coordinate import Coordinate
+
 from ..models.board import GameBoard
+from ..models.coordinate import Coordinate
 from .ai_strategy import AIStrategy
 
 

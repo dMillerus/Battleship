@@ -1,21 +1,27 @@
 """Main renderer for Battleship game."""
 
+from typing import Optional
+
 import pygame
-from typing import Optional, Tuple
-from .grid_view import GridView
-from .menu_view import MenuView, MenuItem
-from .hud_view import HUDView
-from ..models.game_state import GameState, GamePhase, SetupSubPhase
-from ..models.coordinate import Coordinate
-from ..models.ship import Orientation
+
 from ..controllers.game_controller import GameController
+from ..models.coordinate import Coordinate
+from ..models.game_state import GamePhase
+from ..utils.constants import (
+    COLOR_BACKGROUND,
+    COLOR_TEXT,
+    FPS,
+    GRID_OFFSET_X,
+    GRID_OFFSET_Y,
+    TARGET_GRID_OFFSET_X,
+    WINDOW_HEIGHT,
+    WINDOW_WIDTH,
+)
 from ..utils.font_manager import FontManager
 from ..utils.sound_manager import SoundManager
-from ..utils.constants import (
-    WINDOW_WIDTH, WINDOW_HEIGHT, FPS, COLOR_BACKGROUND,
-    GRID_OFFSET_X, GRID_OFFSET_Y, TARGET_GRID_OFFSET_X,
-    GRID_SIZE, CELL_SIZE, COLOR_TEXT, FONT_SIZE_LARGE
-)
+from .grid_view import GridView
+from .hud_view import HUDView
+from .menu_view import MenuItem, MenuView
 
 
 class Renderer:
@@ -361,10 +367,10 @@ class Renderer:
 
     def _execute_ai_turn(self):
         """Execute an AI player's turn."""
-        from ..ai.random_ai import RandomAI
         from ..ai.probability_ai import ProbabilityAI
-        from ..models.player import PlayerType
+        from ..ai.random_ai import RandomAI
         from ..controllers.attack_processor import AttackResult
+        from ..models.player import PlayerType
 
         game_state = self._game_controller.game_state
         current = game_state.current_player
@@ -451,7 +457,6 @@ class Renderer:
 
     def _draw_setup_view(self):
         """Draw the ship placement view."""
-        game_state = self._game_controller.game_state
         player = self._game_controller.get_current_placing_player()
 
         if not player:

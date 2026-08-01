@@ -1,16 +1,27 @@
 """Grid rendering for Battleship."""
 
-from typing import List, Tuple, Optional
+from typing import Optional
+
 import pygame
+
 from ..models.board import GameBoard
 from ..models.cell import CellState
 from ..models.coordinate import Coordinate
-from ..models.ship import Ship
 from ..utils.constants import (
-    GRID_SIZE, CELL_SIZE, COLOR_WATER, COLOR_SHIP, COLOR_HIT,
-    COLOR_MISS, COLOR_GRID_LINE, COLOR_VALID, COLOR_INVALID,
-    COLOR_HOVER, COLOR_SUNK, COLOR_TEXT, COLUMN_LABELS,
-    FONT_SIZE_SMALL
+    CELL_SIZE,
+    COLOR_GRID_LINE,
+    COLOR_HIT,
+    COLOR_HOVER,
+    COLOR_INVALID,
+    COLOR_MISS,
+    COLOR_SHIP,
+    COLOR_SUNK,
+    COLOR_TEXT,
+    COLOR_VALID,
+    COLOR_WATER,
+    COLUMN_LABELS,
+    FONT_SIZE_SMALL,
+    GRID_SIZE,
 )
 
 
@@ -25,7 +36,7 @@ class GridView:
         """
         self._font_manager = font_manager
         self._hover_coord: Optional[Coordinate] = None
-        self._preview_coords: List[Coordinate] = []
+        self._preview_coords: list[Coordinate] = []
         self._preview_valid = True
         self._animation_frame = 0
 
@@ -37,7 +48,7 @@ class GridView:
         """
         self._hover_coord = coord
 
-    def set_placement_preview(self, coords: List[Coordinate], valid: bool):
+    def set_placement_preview(self, coords: list[Coordinate], valid: bool):
         """Set ship placement preview.
 
         Args:

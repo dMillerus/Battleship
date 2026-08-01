@@ -1,9 +1,10 @@
 """Base AI strategy interface for Battleship."""
 
 from abc import ABC, abstractmethod
-from typing import Optional, List, Set
-from ..models.coordinate import Coordinate
+from typing import Optional
+
 from ..models.board import GameBoard
+from ..models.coordinate import Coordinate
 
 
 class AIStrategy(ABC):
@@ -11,8 +12,8 @@ class AIStrategy(ABC):
 
     def __init__(self):
         """Initialize the AI strategy."""
-        self._attacked_coords: Set[Coordinate] = set()
-        self._hit_coords: Set[Coordinate] = set()
+        self._attacked_coords: set[Coordinate] = set()
+        self._hit_coords: set[Coordinate] = set()
         self._last_attack: Optional[Coordinate] = None
 
     @abstractmethod
@@ -43,7 +44,7 @@ class AIStrategy(ABC):
             # Remove sunk ship hits from tracking (they don't need follow-up)
             pass
 
-    def get_valid_targets(self, board: GameBoard) -> List[Coordinate]:
+    def get_valid_targets(self, board: GameBoard) -> list[Coordinate]:
         """Get list of valid attack targets.
 
         Args:

@@ -1,8 +1,9 @@
 """Coordinate class for Battleship grid positions."""
 
-from typing import Tuple, Optional
 import re
-from ..utils.constants import GRID_SIZE, COLUMN_LABELS
+from typing import Optional
+
+from ..utils.constants import COLUMN_LABELS, GRID_SIZE
 
 
 class Coordinate:
@@ -73,7 +74,7 @@ class Coordinate:
         return coord if coord.is_valid() else None
 
     @classmethod
-    def from_tuple(cls, pos: Tuple[int, int]) -> 'Coordinate':
+    def from_tuple(cls, pos: tuple[int, int]) -> 'Coordinate':
         """Create coordinate from tuple (col, row)."""
         return cls(pos[0], pos[1])
 
@@ -83,7 +84,7 @@ class Coordinate:
             return f"({self._col},{self._row})"
         return f"{COLUMN_LABELS[self._col]}{self._row + 1}"
 
-    def to_tuple(self) -> Tuple[int, int]:
+    def to_tuple(self) -> tuple[int, int]:
         """Convert to tuple (col, row)."""
         return (self._col, self._row)
 

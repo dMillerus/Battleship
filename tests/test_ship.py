@@ -1,13 +1,13 @@
 """Tests for Ship class."""
 
-import unittest
-import sys
 import os
+import sys
+import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from src.models.ship import Ship, ShipType, Orientation, create_ship
 from src.models.coordinate import Coordinate
+from src.models.ship import Orientation, Ship, ShipType, create_ship
 
 
 class TestShip(unittest.TestCase):
@@ -60,8 +60,10 @@ class TestShip(unittest.TestCase):
     def test_overlaps(self):
         """Test checking if ships overlap."""
         ship1 = Ship(ShipType.CRUISER, Coordinate(3, 3), Orientation.HORIZONTAL)
-        ship2 = Ship(ShipType.DESTROYER, Coordinate(4, 2), Orientation.VERTICAL)  # Crosses at (4, 3)
-        ship3 = Ship(ShipType.DESTROYER, Coordinate(0, 0), Orientation.HORIZONTAL)  # No overlap
+        # Crosses at (4, 3)
+        ship2 = Ship(ShipType.DESTROYER, Coordinate(4, 2), Orientation.VERTICAL)
+        # No overlap
+        ship3 = Ship(ShipType.DESTROYER, Coordinate(0, 0), Orientation.HORIZONTAL)
 
         self.assertTrue(ship1.overlaps(ship2))
         self.assertTrue(ship2.overlaps(ship1))
@@ -73,14 +75,17 @@ class TestShip(unittest.TestCase):
         ship1 = Ship(ShipType.CARRIER, Coordinate(0, 0), Orientation.HORIZONTAL)
         self.assertTrue(ship1.is_within_bounds())
 
-        ship2 = Ship(ShipType.CARRIER, Coordinate(5, 0), Orientation.HORIZONTAL)  # 5+5=10, valid (0-9)
+        # 5+5=10, valid (0-9)
+        ship2 = Ship(ShipType.CARRIER, Coordinate(5, 0), Orientation.HORIZONTAL)
         self.assertTrue(ship2.is_within_bounds())
 
         # Invalid placements
-        ship3 = Ship(ShipType.CARRIER, Coordinate(6, 0), Orientation.HORIZONTAL)  # 6+5=11, out of bounds
+        # 6+5=11, out of bounds
+        ship3 = Ship(ShipType.CARRIER, Coordinate(6, 0), Orientation.HORIZONTAL)
         self.assertFalse(ship3.is_within_bounds())
 
-        ship4 = Ship(ShipType.BATTLESHIP, Coordinate(0, 7), Orientation.VERTICAL)  # 7+4=11, out of bounds
+        # 7+4=11, out of bounds
+        ship4 = Ship(ShipType.BATTLESHIP, Coordinate(0, 7), Orientation.VERTICAL)
         self.assertFalse(ship4.is_within_bounds())
 
     def test_register_hit(self):

@@ -1,7 +1,6 @@
 """Font manager for Battleship."""
 
 import os
-from typing import Dict, Optional, Tuple
 
 try:
     import pygame
@@ -20,7 +19,7 @@ class FontManager:
             assets_path: Path to assets/fonts directory
         """
         self._initialized = False
-        self._fonts: Dict[Tuple[str, int], any] = {}
+        self._fonts: dict[tuple[str, int], any] = {}
         self._default_font_name = None
 
         if assets_path is None:
@@ -111,7 +110,7 @@ class FontManager:
         except Exception:
             return pygame.font.Font(None, size)
 
-    def render_text(self, text: str, size: int, color: Tuple[int, int, int],
+    def render_text(self, text: str, size: int, color: tuple[int, int, int],
                     bold: bool = False, antialias: bool = True) -> any:
         """Render text to a surface.
 
@@ -130,7 +129,7 @@ class FontManager:
             return font.render(text, antialias, color)
         return None
 
-    def get_text_size(self, text: str, size: int, bold: bool = False) -> Tuple[int, int]:
+    def get_text_size(self, text: str, size: int, bold: bool = False) -> tuple[int, int]:
         """Get the size of rendered text.
 
         Args:

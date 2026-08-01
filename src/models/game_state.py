@@ -1,7 +1,8 @@
 """Game state management for Battleship."""
 
 from enum import Enum, auto
-from typing import Optional, List
+from typing import Optional
+
 from .player import Player
 
 
@@ -35,7 +36,7 @@ class GameState:
         self._turn_count = 0
         self._winner: Optional[Player] = None
         self._last_action_message = ""
-        self._messages: List[str] = []
+        self._messages: list[str] = []
 
     @property
     def phase(self) -> GamePhase:
@@ -149,7 +150,7 @@ class GameState:
         self._last_action_message = message
         self._messages.append(message)
 
-    def get_recent_messages(self, count: int = 5) -> List[str]:
+    def get_recent_messages(self, count: int = 5) -> list[str]:
         """Get recent action messages."""
         return self._messages[-count:]
 
